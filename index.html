@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What If I Built That? A creative build diary about small ideas, experiments, and learning by making things.">
+<meta name="theme-color" content="#201d31">
+<title>From Seed to Screen | What If I Built That?</title>
+<style>
+:root{--night:#211e31;--night2:#332b46;--paper:#faf7f0;--card:#fffdf9;--ink:#302b38;--muted:#6d6572;--plum:#674b78;--pink:#e7b4c9;--lavender:#dcd1ef;--sage:#657a63;--line:#e5dedf;--shadow:0 12px 35px #3120380a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ae7ca4;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.7rem,6.5vw,5.6rem);letter-spacing:-.07em}h2{font-size:clamp(1.8rem,3.4vw,2.7rem);letter-spacing:-.035em}h3{font-size:1.45rem}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.skip{position:absolute;left:10px;top:-100px;background:white;padding:10px;z-index:10}.skip:focus{top:10px}.header{background:var(--night);color:#f7f0f6;border-bottom:1px solid #ffffff1c}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{text-decoration:none;display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:1.24rem;white-space:nowrap}.brandmark{width:29px;height:29px;border:1px solid #d4bbdf;border-radius:50%;display:grid;place-items:center;color:#f4d9bd;font-size:20px}.navlinks{display:flex;flex-wrap:wrap;gap:25px;list-style:none;padding:0;margin:0;font-size:.9rem;color:#e0d7e7}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#554462 0%,transparent 43%),linear-gradient(135deg,var(--night),var(--night2));color:#fffbf9}.hero-inner{position:relative;z-index:1;min-height:385px;padding:61px 0 67px;display:flex;align-items:center}.hero-copy{max-width:690px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-weight:700;font-size:.71rem;color:var(--plum)}.hero .eyebrow{color:#e8c7df}.hero h1{margin:16px 0 20px}.hero h1 em{font-weight:400;color:#f2c9d7}.hero p{max-width:510px;color:#eee2ef;font-size:1.05rem}.moon{position:absolute;right:9%;top:18%;width:145px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff2d4,#d8aac4);box-shadow:0 0 65px #ecd3df37;opacity:.9}.moon:after{content:"";position:absolute;right:-18px;top:-17px;width:100%;height:100%;border-radius:50%;background:#51415e}.starfield{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#efe0c4 1px,transparent 1.6px),radial-gradient(circle,#f7e3ef 1px,transparent 1.5px);background-size:137px 103px,199px 151px;background-position:24px 20px,92px 47px;opacity:.34;mask-image:linear-gradient(to left,#000 0%,transparent 68%)}.hill{position:absolute;right:-90px;bottom:-140px;border-radius:50%;width:680px;height:245px;background:#211e31;opacity:.66;transform:rotate(-13deg)}.hill.two{right:-270px;bottom:-175px;background:#151823;width:720px;transform:rotate(11deg)}.hero-line{height:5px;background:linear-gradient(90deg,#a2ab91,#d5bfdc,#e6b4c8,#f1d3ac)}
+main{padding:45px 0 62px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.sectionhead p{color:var(--muted);margin-top:7px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:32px;align-items:start}.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 20px}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 13px;border-radius:100px;font-size:.83rem}.chip[aria-pressed=true]{background:var(--night2);color:#fff;border-color:var(--night2)}.search{display:flex;align-items:center;margin-bottom:17px;position:relative}.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 15px;color:var(--ink)}.search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.postlist{display:grid;gap:18px}.post{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;overflow:hidden}.post.banner{border-top:4px solid #b99abf}.post-inner{padding:29px}.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-bottom:14px}.tag{background:#f0e9f2;color:#634b70;padding:3px 9px;border-radius:5px;font-weight:650}.post h3{font-size:clamp(1.7rem,3.4vw,2.45rem);margin-bottom:12px;letter-spacing:-.035em}.post h3 a{text-decoration:none}.post h3 a:hover{color:var(--plum)}.post p{color:var(--muted)}.read{display:inline-block;margin-top:17px;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--plum)}.read:hover{text-decoration:underline}.aside{display:grid;gap:18px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:23px}.panel h3{margin-bottom:13px}.panel p{font-size:.9rem;color:var(--muted)}.seed{display:flex;gap:11px;align-items:start;padding:15px 0;border-top:1px solid var(--line)}.seed:first-of-type{border-top:0;padding-top:3px}.seed:last-child{padding-bottom:0}.seed-icon{width:36px;height:36px;flex:none;background:#eef0e7;border-radius:8px;display:grid;place-items:center;color:#586753;font-size:1rem}.seed strong{font-size:.95rem;display:block;line-height:1.3}.seed small{display:block;font-size:.78rem;color:var(--muted);margin-top:4px}.quote{background:#eee8f2;border:0;color:#584465}.quote p{font:italic 1.35rem/1.4 Georgia,serif;color:#584465}.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.page{max-width:790px;margin:auto}.back{display:inline-block;color:var(--plum);font-weight:650;margin-bottom:21px;text-decoration:none}.back:hover{text-decoration:underline}.article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5vw,58px);box-shadow:var(--shadow)}.article h1{font-size:clamp(2.3rem,5vw,3.8rem);letter-spacing:-.05em;margin-bottom:18px}.article .lede{font-size:1.16rem;color:var(--muted);margin-bottom:29px;padding-bottom:24px;border-bottom:1px solid var(--line)}.article-body{font-size:1.05rem;line-height:1.85}.article-body p{margin:0 0 19px}.article-body h2{font-size:1.7rem;margin:25px 0 13px}.article-body ul{padding-left:24px;margin:10px 0 20px}.article-body img{width:100%;height:auto;border-radius:10px}.caption-box{margin-top:30px;background:#f3edf5;border:1px solid #e8ddea;border-radius:10px;padding:20px}.caption-box h2{font-size:1.45rem;margin-bottom:12px}.caption-box p{white-space:pre-wrap;font-size:.93rem;margin-bottom:15px}.copy{background:var(--night2);color:white;border:0;border-radius:7px;padding:9px 16px;font-weight:650;font-size:.9rem}.status{font-size:.82rem;color:var(--sage);margin-left:8px}.footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.82rem}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a{color:var(--plum);text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:25px}.aside{grid-template-columns:repeat(2,minmax(0,1fr))}.moon{right:6%;top:8%;width:106px;opacity:.6}.hero-inner{min-height:330px}.hero-copy{max-width:78%}}
+@media(max-width:520px){.wrap{width:calc(100% - 30px)}.nav{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 0}.navlinks{gap:19px}.hero-inner{padding:45px 0 49px;min-height:320px}.hero-copy{max-width:100%}.moon{width:76px;right:7%;top:7%;opacity:.35}.hero p{font-size:.95rem}.hero h1{font-size:2.9rem}.sectionhead{align-items:start;flex-direction:column;gap:0}.post-inner{padding:23px}.aside{grid-template-columns:1fr}main{padding-top:30px}.article{padding:23px}.article .lede{font-size:1.05rem}.footer .wrap{display:block}.footer a{display:inline-block;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="#home"><span class="brandmark" aria-hidden="true">✦</span>What If I Built That?</a>
+<ul class="navlinks"><li><a href="#home">Build diary</a></li><li><a href="#seeds">The seeds</a></li><li><a href="#about">About</a></li></ul>
+</nav></header>
+<section class="hero" id="hero"><div class="starfield" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div><div class="hill" aria-hidden="true"></div><div class="hill two" aria-hidden="true"></div>
+<div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">A creative build diary</div><h1>From seed<br>to <em>screen.</em></h1><p>Little ideas, big curiosity, and the joy of learning by building. A home for experiments, lessons, and things that exist because I wondered, “What if?”</p></div></div></section><div class="hero-line" aria-hidden="true"></div>
+<main id="main" class="wrap" tabindex="-1">
+<section id="homeView"><div class="sectionhead"><div><h2>Build notes</h2><p>The journey, one idea at a time.</p></div></div>
+<div class="layout"><div>
+<div class="search"><label for="search">Search build notes</label><input id="search" type="search" placeholder="Search build notes…"></div>
+<div class="filter" id="filters" aria-label="Filter by project"></div>
+<div id="postlist" class="postlist" aria-live="polite"></div>
+</div><aside class="aside" aria-label="Projects and inspiration"><section class="panel" id="seeds"><h3>Seeds in the garden</h3>
+<div class="seed"><span class="seed-icon" aria-hidden="true">✿</span><div><strong>What If Garden</strong><small>Growing · A home for unfinished ideas</small></div></div>
+<div class="seed"><span class="seed-icon" aria-hidden="true">♡</span><div><strong>Hey, Me</strong><small>Planted · A little space for self-kindness</small></div></div>
+<div class="seed"><span class="seed-icon" aria-hidden="true">✦</span><div><strong>Me vs. Me 2.0</strong><small>Planted · A personal comeback tracker</small></div></div>
+</section><section class="panel quote"><p>“Nothing dies because you take a break.”</p></section></aside></div>
+</section>
+<section id="articleView" class="page" hidden></section>
+<section id="aboutView" class="page" hidden>
+<a class="back" href="#home">← Back to build notes</a>
+<article class="article"><div class="eyebrow">About this little corner</div><h1>What if I built that?</h1><p class="lede">A personal creative studio for ideas that might otherwise stay ideas.</p><div class="article-body"><p>I'm curious about what happens when a question turns into an experiment, and an experiment becomes something you can actually use.</p><p>This is where I document that process: the little breakthroughs, the bugs, the things I learn along the way, and the projects I'm excited to bring to life.</p><p>Not every seed has to bloom at the same time. Some ideas will grow quickly. Some will need a little rest. That's part of the process.</p><p>Thanks for being here.</p></div></article></section>
+</main>
+<footer class="footer"><div class="wrap"><span>What If I Built That? · Made with curiosity ♡</span><a href="#about">About this project</a></div></footer>
+<noscript><p class="wrap">Please enable JavaScript to read the build diary.</p></noscript>
+<script>
+// ============================================================
+// BLOG POSTS — THIS IS THE ONLY SECTION YOU NEED TO EDIT.
+// To add a post, copy the example below, paste it INSIDE the
+// posts array, and change the values. Keep each id unique.
+// Dates use YYYY-MM-DD. Published posts are public.
+// body supports paragraphs, headings, lists, and relative images.
+// Use backticks around body and social so you can write on many lines.
+// ============================================================
+const posts = [
+  {
+    id: "unfinished-ideas",
+    date: "2026-12-26",
+    project: "What If Garden",
+    title: "What if my unfinished ideas were a garden?",
+    excerpt: "Instead of treating unfinished projects like failures, what if I thought of them as seeds waiting for their season?",
+    body: `
+      <p>I have a habit of wondering, “What if I built that?” Sometimes the idea turns into a real project. Sometimes it sits in the back of my mind until another idea comes along.</p>
+      <p>So I started building a little moonlit garden where all those ideas could live. Each seed represents something I want to create. It can grow as I make progress, bloom when it comes to life, or go dormant when I need a break.</p>
+      <h2>Why a garden?</h2>
+      <p>I wanted somewhere to collect ideas that feels a little more magical than another to-do list. A space that makes room for curiosity without turning every idea into a deadline.</p>
+      <p>The part I keep coming back to is this: nothing dies because you take a break. An unfinished project can still be a good idea.</p>
+      <h2>What's next</h2>
+      <p>I'm starting this build diary to document the journey: what I'm making, what I learn, what doesn't work, and what I want to build next. The Garden is the first seed. There are plenty more waiting.</p>
+      <p>Here's to making things just because we can.</p>`,
+    social: `What if my unfinished ideas were a garden? 🌱
+
+A little moonlit space for ideas to grow, bloom, or rest. Because nothing dies just because you take a break.
+
+This is the beginning of What If I Built That? — a place to learn by building, one small idea at a time.
+
+#WhatIfIBuiltThat #CreativeCoding #BuildInPublic`
+  }
+  // ADD YOUR NEXT POST HERE.
+  // Put a comma after the previous } before adding the next object.
+  /*
+  ,{
+    id: "my-next-post",
+    date: "2027-01-01",
+    project: "Hey, Me",
+    title: "My next build note",
+    excerpt: "A short summary for the homepage.",
+    body: `<p>Write your post here.</p><h2>What I learned</h2><p>More details.</p>`,
+    social: `A short Instagram caption adapted from the post.`
+  }
+  */
+];
+// ============================================================
+// SITE FUNCTIONALITY — no edits required below here.
+// ============================================================
+const $=id=>document.getElementById(id);
+const sorted=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+let filter="All";
+const dateLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function meta(p){const m=node("div","meta");m.append(node("span","tag",p.project),node("span","", "·"),node("time","",dateLabel(p.date)));m.lastChild.dateTime=p.date;return m}
+function filters(){
+  $("filters").replaceChildren();
+  for(const name of ["All",...new Set(sorted.map(p=>p.project))]){
+    const b=node("button","chip",name);b.type="button";b.setAttribute("aria-pressed",String(filter===name));
+    b.onclick=()=>{filter=name;for(const button of $("filters").querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.textContent===filter));list()};$("filters").append(b)
+  }
+}
+function list(){
+  const q=$("search").value.trim().toLowerCase();
+  const result=sorted.filter(p=>(filter==="All"||p.project===filter)&&[p.title,p.excerpt,p.project,p.body].join(" ").toLowerCase().includes(q));
+  const root=$("postlist");root.replaceChildren();
+  if(!result.length){root.append(node("p","empty","No build notes match your search."));return}
+  for(const p of result){const card=node("article","post banner"),inner=node("div","post-inner"),title=node("h3"),link=node("a","",p.title),read=node("a","read","Read build note →");link.href=read.href="#post/"+encodeURIComponent(p.id);title.append(link);inner.append(meta(p),title,node("p","",p.excerpt),read);card.append(inner);root.append(card)}
+}
+async function copyCaption(text, status){
+  try{
+    if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text)}
+    else{const a=node("textarea");a.value=text;a.style.position="fixed";a.style.left="-9999px";document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)throw Error("copy unavailable")}
+    status.textContent="Copied!";
+  }catch{status.textContent="Select the caption and copy it manually."}
+}
+function article(p){
+  const view=$("articleView");view.replaceChildren();
+  const back=node("a","back","← Back to build notes");back.href="#home";
+  const a=node("article","article"),h=node("h1","",p.title),body=node("div","article-body");body.innerHTML=p.body;
+  a.append(meta(p),h,node("p","lede",p.excerpt),body);
+  if(p.social){const box=node("section","caption-box"),status=node("span","status"),btn=node("button","copy","Copy caption");status.setAttribute("role","status");btn.type="button";btn.onclick=()=>copyCaption(p.social,status);box.append(node("h2","","Instagram snippet"),node("p","",p.social),btn,status);a.append(box)}
+  view.append(back,a);document.title=p.title+" | What If I Built That?";
+}
+function route(){
+  const hash=location.hash.slice(1)||"home";let p;
+  try{if(hash.startsWith("post/"))p=posts.find(x=>x.id===decodeURIComponent(hash.slice(5)))}catch{}
+  const about=hash==="about",home=!p&&!about;
+  $("homeView").hidden=!home;$("hero").hidden=!home;$("articleView").hidden=!p;$("aboutView").hidden=!about;
+  if(p)article(p);else document.title=(about?"About":"From Seed to Screen")+" | What If I Built That?";
+  if(hash==="seeds"){requestAnimationFrame(()=>$("seeds").scrollIntoView({block:"start"}))}
+  else if(hash==="main"){$("main").focus()}
+  else window.scrollTo(0,0)
+}
+$("search").addEventListener("input",list);window.addEventListener("hashchange",route);filters();list();route();
+</script>
+</body>
+</html>
