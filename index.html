@@ -111,7 +111,6 @@ function article(p){
   const back=node("a","back","← Back to build notes");back.href="#home";
   const a=node("article","article"),h=node("h1","",p.title),body=node("div","article-body");body.innerHTML=p.body;
   a.append(meta(p),h,node("p","lede",p.excerpt),body);
-  if(p.social){const box=node("section","caption-box"),status=node("span","status"),btn=node("button","copy","Copy caption");status.setAttribute("role","status");btn.type="button";btn.onclick=()=>copyCaption(p.social,status);box.append(node("h2","","Instagram snippet"),node("p","",p.social),btn,status);a.append(box)}
   view.append(back,a);document.title=p.title+" | What If I Built That?";
 }
 function route(){
